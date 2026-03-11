@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="pl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LUXURA - Premium Hotel Booking</title>
+  <link rel="stylesheet" href="pokoje1.css">
+</head>
+
+<body>
+  <div class="bg-particles" id="particles"></div>
+
+  <main>
+    <header>
+      <div class="logo">LUXURA</div>
+      <p class="tagline">Luxury Hotel Booking Experience</p>
+    </header>
+
+    <section class="filter-section">
+      <div class="filters">
+        <div class="filter-group">
+          <label for="check-in">Check-in Date</label>
+          <input type="date" id="check-in">
+        </div>
+        <div class="filter-group">
+          <label for="check-out">Check-out Date</label>
+          <input type="date" id="check-out">
+        </div>
+        <div class="filter-group">
+          <label for="guests">Number of Guests</label>
+          <select id="guests">
+            <option value="1">1 Guest</option>
+            <option value="2" selected>2 Guests</option>
+            <option value="3">3 Guests</option>
+            <option value="4">4 Guests</option>
+            <option value="5">5+ Guests</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="view-filter">Room View</label>
+          <select id="view-filter">
+            <option value="">All Views</option>
+            <option value="Sea">Sea View</option>
+            <option value="Mountain">Mountain View</option>
+            <option value="City">City View</option>
+            <option value="Garden">Garden View</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="price-filter">Max Price</label>
+          <select id="price-filter">
+            <option value="">All Prices</option>
+            <option value="300">Up to $300</option>
+            <option value="400">Up to $400</option>
+            <option value="500">Up to $500</option>
+            <option value="600">Any Price</option>
+          </select>
+        </div>
+        <button class="search-btn" onclick="filterRooms()">Search</button>
+      </div>
+    </section>
+
+    <section class="rooms-container">
+      <div class="rooms-grid" id="rooms-grid"></div>
+    </section>
+  </main>
+
+  <!-- Booking Modal -->
+  <div id="bookingModal" class="modal">
+    <div class="modal-content">
+      <button class="close-btn" onclick="closeModal()">&times;</button>
+      <h2 class="modal-title" id="modal-room-title"></h2>
+
+      <div class="success-message" id="successMessage">
+        ✓ Rezerwacja potwierdzona! Otrzymasz potwierdzenie na e-mail.
+      </div>
+
+      <form class="booking-form" onsubmit="submitBooking(event)">
+        <div class="booking-summary" id="booking-summary"></div>
+
+        <div class="form-group">
+          <label for="guest-name">Full Name</label>
+          <input type="text" id="guest-name" placeholder="John Doe" required>
+        </div>
+
+        <div class="form-group">
+          <label for="guest-email">Email Address</label>
+          <input type="email" id="guest-email" placeholder="john@example.com" required>
+        </div>
+
+        <div class="form-group">
+          <label for="guest-phone">Phone Number</label>
+          <input type="tel" id="guest-phone" placeholder="+1 (555) 000-0000" required>
+        </div>
+
+        <!-- Kids Care Section -->
+        <div class="kids-care-section">
+          <h3 class="section-title">🎈 Opieka nad dziećmi</h3>
+
+          <div class="form-group">
+            <label for="kids-count">Liczba dzieci</label>
+            <select id="kids-count">
+              <option value="0">Brak dzieci</option>
+              <option value="1">1 dziecko</option>
+              <option value="2">2 dzieci</option>
+              <option value="3">3 dzieci</option>
+              <option value="4">4 dzieci</option>
+            </select>
+          </div>
+
+          <div class="services-grid" id="kids-services">
+            <label class="checkbox-service">
+              <input type="checkbox" class="service-checkbox" data-service="babysitting" data-price="50">
+              <span class="checkbox-label">👶 Opiekunka (50$/dzień)</span>
+            </label>
+            <label class="checkbox-service">
+              <input type="checkbox" class="service-checkbox" data-service="kids-club" data-price="30">
+              <span class="checkbox-label">🎮 Kids Club (30$/dzień)</span>
+            </label>
+            <label class="checkbox-service">
+              <input type="checkbox" class="service-checkbox" data-service="animation" data-price="25">
+              <span class="checkbox-label">🎭 Animacje (25$/dzień)</span>
+            </label>
+            <label class="checkbox-service">
+              <input type="checkbox" class="service-checkbox" data-service="swimming" data-price="20">
+              <span class="checkbox-label">🏊 Nauka pływania (20$/dzień)</span>
+            </label>
+            <label class="checkbox-service">
+              <input type="checkbox" class="service-checkbox" data-service="cinema" data-price="15">
+              <span class="checkbox-label">🎬 Kino dla dzieci (15$/dzień)</span>
+            </label>
+            <label class="checkbox-service">
+              <input type="checkbox" class="service-checkbox" data-service="sports" data-price="35">
+              <span class="checkbox-label">⚽ Camp sportowy (35$/dzień)</span>
+            </label>
+          </div>
+        </div>
+        <!-- Additional Services -->
+        <div class="additional-services-section">
+          <h3 class="section-title">✨ Usługi dodatkowe</h3>
+
+          <div class="services-grid">
+            <label class="checkbox-service">
+              <input type="checkbox" class="service-checkbox" data-service="spa" data-price="80">
+              <span class="checkbox-label">💆 Spa & Wellness (80$/dzień)</span>
+            </label>
+            <label class="checkbox-service">
+              <input type="checkbox" class="service-checkbox" data-service="dinner" data-price="60">
+              <span class="checkbox-label">Zabawa z piękna Panią (440$/os)</span>
+            </label>
+            <label class="checkbox-service">
+              <input type="checkbox" class="service-checkbox" data-service="dinner" data-price="60">
+              <span class="checkbox-label">Widok na Strip Club(100$/os)</span>
+            </label>
+            <label class="checkbox-service">
+              <input type="checkbox" class="service-checkbox" data-service="dinner" data-price="60">
+              <span class="checkbox-label">🍽️ Kolacja szefa kuchni (60$/os)</span>
+            </label>
+            <label class="checkbox-service">
+              <input type="checkbox" class="service-checkbox" data-service="transfer" data-price="40">
+              <span class="checkbox-label">🚗 Transfer lotniska (40$)</span>
+            </label>
+            <label class="checkbox-service">
+              <input type="checkbox" class="service-checkbox" data-service="breakfast" data-price="25">
+              <span class="checkbox-label">🥐 Śniadanie premium (25$/dzień)</span>
+            </label>
+            <label class="checkbox-service">
+              <input type="checkbox" class="service-checkbox" data-service="tour" data-price="70">
+              <span class="checkbox-label">🗺️ Wycieczka z przewodnikiem (70$/dzień)</span>
+            </label>
+            <label class="checkbox-service">
+              <input type="checkbox" class="service-checkbox" data-service="parking" data-price="15">
+              <span class="checkbox-label">🅿️ Parking (15$/dzień)</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Price Summary -->
+        <div class="price-summary" id="price-summary">
+          <div class="summary-row summary-total">
+            <span>RAZEM DO ZAPŁATY:</span>
+            <span id="total-price">$0</span>
+          </div>
+        </div>
+
+        <button type="submit" class="confirm-btn">Confirm Booking</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 3D Animation Container -->
+  <canvas id="canvas3d"></canvas>
+
+  <script src="pokoje1.js"></script>
+</body>
+
+</html>
